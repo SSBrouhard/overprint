@@ -46,6 +46,8 @@ test("both T3 appearances keep labels and actions legible", () => {
   ]) {
     assert.equal(colors.canvas, source.paper);
     assert.equal(colors.text, source.ink);
+    assert.match(colors.messageActionHover, /^#[a-f0-9]{6}$/);
+    assert.notEqual(colors.messageActionHover, colors.messageAction);
     for (const [fg, bg] of [
       ["textMuted", "canvas"],
       ["sidebarMutedForeground", "sidebar"],
@@ -53,6 +55,7 @@ test("both T3 appearances keep labels and actions legible", () => {
       ["codeForeground", "codeBackground"],
       ["messageForeground", "messageSurface"],
       ["messageActionForeground", "messageAction"],
+      ["messageActionForeground", "messageActionHover"],
     ]) {
       assert.ok(contrast(colors[fg], colors[bg]) >= 4.5, fg);
     }

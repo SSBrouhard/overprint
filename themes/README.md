@@ -30,7 +30,7 @@ The regular and bright banks share [Night’s colors](../src/tokens.json). The d
 
 | Output | How to use it |
 | --- | --- |
-| `t3/overprint.json` | Import in T3 Code’s theme settings. Switch the app appearance to see the other variant. [Simulated conversation](previews/t3-palette.png) |
+| `t3/overprint.json` | Import in T3 Code’s theme settings or visit the [T3 gallery](https://t3themes.com/themes/overprint/). Switch the app appearance to see the other variant. [Simulated conversation](previews/t3-palette.png) |
 | `vim/colors/overprint.vim` | Place in your Vim or Neovim colors directory. Enable `termguicolors` and run `:colorscheme overprint`. |
 | `helix/overprint-night.toml` | Place in your Helix themes directory and run `:theme overprint-night`. |
 | `zed/overprint.json` | Copy to your Zed user themes directory and select Overprint Night. |

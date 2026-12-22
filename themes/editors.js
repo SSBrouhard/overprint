@@ -1,4 +1,4 @@
-import { night as n, pop } from "./palette.js";
+import { mix, night as n, pop } from "./palette.js";
 
 function t3(c) {
   return {
@@ -23,6 +23,8 @@ function t3(c) {
     messageForeground: c.ink,
     messageAction: c.action,
     messageActionForeground: c["on-action"],
+    // T3 keeps the foreground on hover but defaults the background to T3 Chat.
+    messageActionHover: mix(c.action, c.ink, 0.18),
     codeBackground: c.well,
     codeForeground: c.ink,
     terminalBackground: c.paper,
