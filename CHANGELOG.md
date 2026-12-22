@@ -57,6 +57,7 @@
 - Chart keeps the selected point round, comparison markers square and line weights steady from phone to desktop. Isolated readings remain visible across gaps.
 - Softened the paper texture across themes and dialogs to keep small type and fine lines clear.
 - Reworked the README around the local Proof room demo, with a gallery banner and seven translations.
+- Export standalone terminal, editor and web themes from a source checkout. Use the new Marp theme and sample deck to present benchmark results.
 
 ## 0.3.0 · 16 December 2026
 
