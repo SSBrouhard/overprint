@@ -4,6 +4,10 @@ import { editors } from "./editors.js";
 import { terminal } from "./terminal.js";
 import { web } from "./web.js";
 
+function source(path) {
+  return readFileSync(new URL(path, import.meta.url), "utf8");
+}
+
 const dir = process.argv[2];
 if (!dir || process.argv.length !== 3) {
   throw new Error("Usage: node themes/export.js <new directory>");
@@ -15,18 +19,11 @@ for (const [name, value] of Object.entries({
   ...editors,
   ...terminal,
   ...web,
-  "marp/overprint.css": readFileSync(
-    new URL("./marp/overprint.css", import.meta.url),
-    "utf8",
-  ),
-  "marp/example.md": readFileSync(
-    new URL("./marp/example.md", import.meta.url),
-    "utf8",
-  ),
-  "LICENSE-MIT": readFileSync(
-    new URL("../LICENSE-MIT", import.meta.url),
-    "utf8",
-  ),
+  "docsify/overprint.css": source("./docsify/overprint.css"),
+  "docsify/example.md": source("./docsify/example.md"),
+  "marp/overprint.css": source("./marp/overprint.css"),
+  "marp/example.md": source("./marp/example.md"),
+  "LICENSE-MIT": source("../LICENSE-MIT"),
 })) {
   const file = join(dir, name);
   mkdirSync(dirname(file), { recursive: true });

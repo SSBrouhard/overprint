@@ -7,7 +7,7 @@ function variables(colors) {
 }
 
 function shadcn(c) {
-  return variables({
+  return {
     background: c.paper,
     foreground: c.ink,
     card: c.panel,
@@ -41,8 +41,10 @@ function shadcn(c) {
     "sidebar-border": c.rule,
     "sidebar-ring": c.action,
     radius: "0.25rem",
-  });
+  };
 }
+
+const cssVars = { light: shadcn(pop), dark: shadcn(n) };
 
 const highlight = `.hljs {
   color: ${n.ink};
@@ -124,11 +126,19 @@ const markdown = `:where(.overprint, .markdown-section, #write) {
 `;
 
 export const web = {
+  "shadcn/overprint.json": {
+    $schema: "https://ui.shadcn.com/schema/registry-item.json",
+    name: "overprint",
+    type: "registry:theme",
+    title: "Overprint",
+    description: "Pop and Night colors for tables, charts and sidebars.",
+    cssVars,
+  },
   "shadcn/overprint.css": `:root {
-${shadcn(pop)}
+${variables(cssVars.light)}
 }
 .dark {
-${shadcn(n)}
+${variables(cssVars.dark)}
 }
 `,
   "daisyui/overprint.css": `@plugin "daisyui/theme" {

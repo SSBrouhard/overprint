@@ -39,10 +39,11 @@ The regular and bright banks share [Night’s colors](../src/tokens.json). The d
 
 ## Web pages and slides
 
-- **shadcn/ui**. In a project with CSS theme variables, use `shadcn/overprint.css` for the variable values after the framework defaults. Toggle the `dark` class to switch [from Pop to Night](previews/shadcn.png). Keep the project’s Tailwind theme mappings.
+- **shadcn/ui**. [Install the registry item](shadcn/) or load `shadcn/overprint.css` after the framework defaults. Toggle the `dark` class to switch [from Pop to Night](previews/shadcn.png). Keep the project’s Tailwind theme mappings.
 - **daisyUI 5**. Import `daisyui/overprint.css` in your Tailwind 4 stylesheet with daisyUI enabled. Set `data-theme="overprint"` on a container. [Example controls](previews/daisyui.png)
 - **Code**. Load either `highlight/overprint-night.css` or `prism/overprint-night.css` with the matching highlighter. [Compare both](previews/syntax.png)
-- **Markdown**. Link `markdown/overprint.css` and put the rendered content inside `<article class="overprint">`. The rules also recognize docsify’s `.markdown-section` and Typora’s `#write`.
+- **Markdown**. Link `markdown/overprint.css` and put the rendered content inside `<article class="overprint">`. The rules also recognize Typora’s `#write`.
+- **docsify 4**. Load [the docsify theme](docsify/) after the Vue stylesheet for a matching sidebar and article. Use `docsify/example.md` to try a sample report.
 - **Marp**. From the exported `marp` directory, run `marp --theme ./overprint.css example.md` with Marp CLI installed. Use the `night` slide class for dark slides and `lead` for a larger title.
 
 ![A benchmark comparison table in the sample presentation](previews/marp-2.png)

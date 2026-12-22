@@ -59,6 +59,26 @@ test("both T3 appearances keep labels and actions legible", () => {
   }
 });
 
+test("the downloadable shadcn theme matches the CSS export", () => {
+  const theme = web["shadcn/overprint.json"];
+  const source = new URL("../themes/shadcn/overprint.json", import.meta.url);
+  assert.deepEqual(JSON.parse(readFileSync(source, "utf8")), theme);
+  assert.equal(theme.type, "registry:theme");
+  const [light, dark] = web["shadcn/overprint.css"].split(".dark {");
+  for (const [mode, css, palette] of [
+    ["light", light, pop],
+    ["dark", dark, night],
+  ]) {
+    const values = theme.cssVars[mode];
+    assert.equal(values.background, palette.paper);
+    assert.equal(values.foreground, palette.ink);
+    assert.equal(values.ring, palette.action);
+    for (const [key, value] of Object.entries(values)) {
+      assert.ok(css.includes(`--${key}: ${value};`), `${mode} ${key}`);
+    }
+  }
+});
+
 test("export creates only new files in a new directory", (t) => {
   const parent = mkdtempSync(join(tmpdir(), "overprint-themes-"));
   t.after(() => rmSync(parent, { recursive: true, force: true }));
@@ -72,14 +92,25 @@ test("export creates only new files in a new directory", (t) => {
   assert.notEqual(run().status, 0);
   const result = run(dir);
   assert.equal(result.status, 0, result.stderr);
-  for (const file of Object.keys({ ...editors, ...terminal, ...web })) {
+  const outputs = { ...editors, ...terminal, ...web };
+  for (const [file, value] of Object.entries(outputs)) {
     const text = readFileSync(join(dir, file), "utf8");
     assert.ok(text.endsWith("\n"), file);
     assert.doesNotMatch(text, /undefined|\[object Object\]/);
-    if (file.endsWith(".json"))
-      assert.deepEqual(JSON.parse(text), editors[file]);
+    if (file.endsWith(".json")) assert.deepEqual(JSON.parse(text), value);
   }
   const slides = readFileSync(join(dir, "marp/overprint.css"), "utf8");
+  const docs = readFileSync(join(dir, "docsify/overprint.css"), "utf8");
+  for (const color of [
+    pop.paper,
+    pop.ink,
+    pop.action,
+    pop.highlight,
+    pop.rule,
+  ]) {
+    assert.ok(docs.includes(color), color);
+  }
+  assert.match(readFileSync(join(dir, "docsify/example.md"), "utf8"), /^# /);
   for (const color of [pop.paper, pop.ink, night.paper, night.ink]) {
     assert.ok(slides.includes(color));
   }
