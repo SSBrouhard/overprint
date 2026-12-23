@@ -12,6 +12,7 @@ import {
   TraceWaterfall,
   type ChatMessage,
   type Decision,
+  type GraphNode,
   type ToolState,
 } from "../src/solid";
 
@@ -46,7 +47,7 @@ export function PressConsole() {
       { role, author: role === "user" ? "You" : "Quarto", text },
     ]);
 
-  const lockState = (): "idle" | "running" | "done" | "failed" =>
+  const lockState = (): GraphNode["state"] =>
     working() === "lock"
       ? "running"
       : decision() === "approved"
@@ -127,7 +128,8 @@ export function PressConsole() {
   const toolState = (): ToolState => {
     const item = current();
     if (working() === item.id) return "running";
-    if (item.id === "lock" && waiting() && !decision()) return "waiting";
+    // An idle lock has not run yet, so it waits rather than reading as done.
+    if (item.id === "lock" && item.state === "idle") return "waiting";
     if (item.id === "lock" && decision() === "declined") return "stopped";
     if (item.state === "failed") return "error";
     return "done";
@@ -148,6 +150,8 @@ export function PressConsole() {
     window.clearTimeout(timer);
     setStep("lock");
     setWorking("lock");
+    // Drop any earlier approval so a stopped command cannot be decided.
+    setWaiting(false);
     setDecision(undefined);
     timer = window.setTimeout(() => {
       setWorking(undefined);

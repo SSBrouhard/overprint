@@ -101,6 +101,58 @@ test("Press console links trace, evaluation, retry, cancellation and approval", 
   assert.equal(await consoleRegion.locator(".op-approval").count(), 0);
 });
 
+test("Press console keeps an unrun or stopped lock from reading as done or approvable", async (t) => {
+  const page = await open(t);
+  const consoleRegion = page.getByRole("region", { name: "Press console" });
+  const tool = consoleRegion.locator(".op-tool");
+  const lock = consoleRegion
+    .locator(".op-node")
+    .filter({ hasText: "Lock press" });
+  const send = async (text) => {
+    await consoleRegion
+      .getByRole("button", { name: text, exact: true })
+      .click();
+    await consoleRegion
+      .getByRole("button", { name: "Send", exact: true })
+      .click();
+  };
+  const stop = () =>
+    consoleRegion.getByRole("button", { name: "Stop", exact: true }).click();
+
+  // The lock step waits on preflight until it has run.
+  await lock.click();
+  await consoleRegion.locator('.op-tool[data-state="waiting"]').waitFor();
+  assert.match(await tool.innerText(), /Lock Press 02/);
+
+  // Stopping the first lock command leaves the lock waiting, not done.
+  await send("Lock plates");
+  await stop();
+  await consoleRegion.locator('.op-tool[data-state="waiting"]').waitFor();
+  assert.equal(await consoleRegion.locator(".op-approval").count(), 0);
+
+  // Approve a lock, then stop a second lock command before it stages.
+  await consoleRegion
+    .locator(".op-span")
+    .filter({ hasText: "Mix inks" })
+    .click();
+  await consoleRegion.getByRole("button", { name: "Retry" }).click();
+  await consoleRegion.locator('.op-tool[data-state="done"]').waitFor();
+  await send("Lock plates");
+  await consoleRegion
+    .getByRole("button", { name: "Approve once", exact: true })
+    .click();
+  await send("Lock plates");
+  assert.equal(await consoleRegion.locator(".op-approval").count(), 0);
+  await stop();
+  assert.equal(await consoleRegion.locator(".op-approval").count(), 0);
+  assert.match(await lock.innerText(), /ready/);
+  assert.equal(
+    (await consoleRegion.getByRole("log").innerText()).match(/Approved\./g)
+      ?.length,
+    1,
+  );
+});
+
 test("Conversation component cards expose Solid, React, Vue and Svelte agent sources", async (t) => {
   const page = await open(t, "?group=conversation#components", 1280);
   const card = page.locator('[data-name="ChatTranscript"] .kit-code');
