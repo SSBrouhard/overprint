@@ -575,8 +575,9 @@ function Guide() {
       <h2>React, Vue and Svelte</h2>
       <p>
         Install Solid 1.9 and your host library. The three adapters expose
-        Surface, Button and the four data views. Each example links a graph and
-        timeline to the same selected step.
+        Surface, Button, the four data views and the four conversation views.
+        Each example connects a trace, token budget, tool retry and approval
+        prompt in one agent console.
       </p>
       <Source name="React" summary="React 19 example" />
       <Source name="Vue" summary="Vue 3.5 example" />

@@ -8,7 +8,7 @@
 
 [English](../../README.md) · [简体中文](README.zh-CN.md) · **日本語** · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
-Overprint は HTML と CSS だけでも使えます。SolidJS では全 52 種類のコンポーネントを、React、Vue、Svelte では各アダプターを通じてそれぞれ 6 種類を利用できます。見出しには Geist を使い、数値の桁は Geist Mono で揃えます。ポスターのカタログにも、印刷キューにも、並列ツール呼び出しのトレースにも、同じ文字サイズと余白のスケールを使えます。ページのほかの部分はそのままに、パネルを 1 つだけ **Night** に切り替えることもできます。
+Overprint は HTML と CSS だけでも使えます。SolidJS では全 52 種類のコンポーネントを、React、Vue、Svelte では各アダプターを通じてそれぞれ 10 種類を利用できます。見出しには Geist を使い、数値の桁は Geist Mono で揃えます。ポスターのカタログにも、印刷キューにも、並列ツール呼び出しのトレースにも、同じ文字サイズと余白のスケールを使えます。ページのほかの部分はそのままに、パネルを 1 つだけ **Night** に切り替えることもできます。
 
 [導入ガイド](../../docs/guide.md) · [コンポーネント一覧](../../src/catalog.json) · [デザイン概要](../../docs/spec.md) · [変更履歴](../../CHANGELOG.md)
 
@@ -71,7 +71,7 @@ export function Proofs() {
 }
 ```
 
-**React、Vue、Svelte。** 同じアーカイブと Solid ランタイムをインストールします。CSS のインポートは 1 回だけで十分です。いずれのアダプターでも、`Surface`、`Button`、`NetworkGraph`、`TraceWaterfall`、`ContextMeter`、`EvalMatrix` の 6 つのコンポーネントを使えます。
+**React、Vue、Svelte。** 同じアーカイブと Solid ランタイムをインストールします。CSS のインポートは 1 回だけで十分です。いずれのアダプターでも、`Surface`、`Button`、`NetworkGraph`、`TraceWaterfall`、`ContextMeter`、`EvalMatrix`、`ChatTranscript`、`ChatComposer`、`ToolCall`、`ApprovalPrompt` の 10 個のコンポーネントを使えます。
 
 - [React 19 と React DOM 19](../../site/hosts/react.ts): `@vincentkoc/overprint/react`
 - [Vue 3.5](../../site/hosts/vue.ts): `@vincentkoc/overprint/vue`

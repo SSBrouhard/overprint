@@ -8,7 +8,7 @@ Créez des interfaces riches en données avec la typographie d’un atelier d’
 
 [English](../../README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · **Français** · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
-Utilisez Overprint en HTML et CSS sans framework, avec les 52 composants SolidJS ou avec les six composants proposés par chacun des adaptateurs React, Vue et Svelte. Les titres se composent en Geist et les chiffres s’alignent grâce à Geist Mono. Utilisez les mêmes échelles typographiques et d’espacement pour un catalogue d’affiches, une file d’attente d’impression ou une trace d’appels d’outils en parallèle. Appliquez le thème **Night** à un seul panneau sans modifier le reste de la page.
+Utilisez Overprint en HTML et CSS sans framework, avec les 52 composants SolidJS ou avec les dix composants proposés par chacun des adaptateurs React, Vue et Svelte. Les titres se composent en Geist et les chiffres s’alignent grâce à Geist Mono. Utilisez les mêmes échelles typographiques et d’espacement pour un catalogue d’affiches, une file d’attente d’impression ou une trace d’appels d’outils en parallèle. Appliquez le thème **Night** à un seul panneau sans modifier le reste de la page.
 
 [Guide d’intégration](../../docs/guide.md) · [Catalogue des composants](../../src/catalog.json) · [Note de conception](../../docs/spec.md) · [Journal des modifications](../../CHANGELOG.md)
 
@@ -71,7 +71,7 @@ export function Proofs() {
 }
 ```
 
-**React, Vue et Svelte.** Installez la même archive et l’environnement d’exécution de Solid. Importez le CSS une seule fois. Les trois adaptateurs donnent accès à six composants : `Surface`, `Button`, `NetworkGraph`, `TraceWaterfall`, `ContextMeter` et `EvalMatrix`.
+**React, Vue et Svelte.** Installez la même archive et l’environnement d’exécution de Solid. Importez le CSS une seule fois. Les trois adaptateurs donnent accès à dix composants : `Surface`, `Button`, `NetworkGraph`, `TraceWaterfall`, `ContextMeter`, `EvalMatrix`, `ChatTranscript`, `ChatComposer`, `ToolCall` et `ApprovalPrompt`.
 
 - [React 19 et React DOM 19](../../site/hosts/react.ts) : `@vincentkoc/overprint/react`
 - [Vue 3.5](../../site/hosts/vue.ts) : `@vincentkoc/overprint/vue`

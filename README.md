@@ -8,7 +8,7 @@ Build data-rich interfaces with the typography of a print studio.
 
 **English** · [简体中文](docs/i18n/README.zh-CN.md) · [日本語](docs/i18n/README.ja.md) · [한국어](docs/i18n/README.ko.md) · [Español](docs/i18n/README.es.md) · [Français](docs/i18n/README.fr.md) · [Deutsch](docs/i18n/README.de.md) · [Русский](docs/i18n/README.ru.md)
 
-Use Overprint with plain HTML and CSS, all 52 SolidJS components, or the six components available in each React, Vue and Svelte adapter. Geist sets the headlines. Geist Mono lines up the figures. Use the same type and spacing scales for a poster catalogue, a print queue or a trace of parallel tool calls. Switch a single panel to **Night** without changing the rest of the page.
+Use Overprint with plain HTML and CSS, all 52 SolidJS components, or the ten components available in each React, Vue and Svelte adapter. Geist sets the headlines. Geist Mono lines up the figures. Use the same type and spacing scales for a poster catalogue, a print queue or a trace of parallel tool calls. Switch a single panel to **Night** without changing the rest of the page.
 
 [Integration guide](docs/guide.md) · [Component catalogue](src/catalog.json) · [Themes for other apps](themes/) · [Design brief](docs/spec.md) · [Changes](CHANGELOG.md)
 
@@ -28,7 +28,7 @@ Open the printed URL and append `?theme=night#proof`. The demos use fictional da
 
 Press **⌘K** or **Ctrl+K** to jump between examples, switch themes or toggle **Paper** and **Compact**. In **Components**, open **Source** to see the code. **Tokens** shows the active palette and scales.
 
-Choose **Components → Workspace** for the Record club demo. Try **Ink** and **Editorial** together, filter the sales table and use **Find artist** to open a network of shared credits. [Build your own catalogue](docs/guide.md#build-a-record-catalogue).
+Choose **Components → Conversation** for the Press console demo, where a four-step preflight links a graph, timeline, token budget, tool retry and operator approval. Choose **Components → Workspace** for the Record club demo. Try **Ink** and **Editorial** together, filter the sales table and use **Find artist** to open a network of shared credits. [Build your own catalogue](docs/guide.md#build-a-record-catalogue).
 
 ## Six working examples
 
@@ -73,7 +73,7 @@ export function Proofs() {
 }
 ```
 
-**React, Vue and Svelte.** Install the same archive and Solid runtime. Import the CSS once. All three adapters expose six components: `Surface`, `Button`, `NetworkGraph`, `TraceWaterfall`, `ContextMeter` and `EvalMatrix`.
+**React, Vue and Svelte.** Install the same archive and Solid runtime. Import the CSS once. All three adapters expose ten components: `Surface`, `Button`, `NetworkGraph`, `TraceWaterfall`, `ContextMeter`, `EvalMatrix`, `ChatTranscript`, `ChatComposer`, `ToolCall` and `ApprovalPrompt`.
 
 - [React 19 and React DOM 19](site/hosts/react.ts): `@vincentkoc/overprint/react`
 - [Vue 3.5](site/hosts/vue.ts): `@vincentkoc/overprint/vue`

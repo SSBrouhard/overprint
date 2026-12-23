@@ -61,6 +61,10 @@ const svelteComponents = [
   ["TraceWaterfall", "svelte-trace-waterfall.svelte"],
   ["ContextMeter", "svelte-context-meter.svelte"],
   ["EvalMatrix", "svelte-eval-matrix.svelte"],
+  ["ChatTranscript", "svelte-chat-transcript.svelte"],
+  ["ChatComposer", "svelte-chat-composer.svelte"],
+  ["ToolCall", "svelte-tool-call.svelte"],
+  ["ApprovalPrompt", "svelte-approval-prompt.svelte"],
 ];
 for (const [srcName, outName] of svelteComponents) {
   await copyFile("src/svelte/" + srcName + ".svelte", dir + outName);
@@ -69,7 +73,10 @@ await writeFile(
   dir + "svelte-source.js",
   svelteComponents
     .filter(([name]) => name !== "View")
-    .map(([name, file]) => "export { default as " + name + " } from \"./" + file + "\";")
+    .map(
+      ([name, file]) =>
+        "export { default as " + name + ' } from "./' + file + '";',
+    )
     .join("\n") + "\n",
 );
 const sveltePlugin = (generate) => ({

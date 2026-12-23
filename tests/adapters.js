@@ -9,9 +9,11 @@ function sveltePlugin(generate = "client") {
     name: "svelte-" + generate,
     setup(b) {
       b.onLoad({ filter: /\.svelte$/ }, async (args) => ({
-        contents: compileSvelte(await readFile(args.path, "utf8"), { filename: args.path, generate }).js
-            .code,
-          loader: "js",
+        contents: compileSvelte(await readFile(args.path, "utf8"), {
+          filename: args.path,
+          generate,
+        }).js.code,
+        loader: "js",
       }));
     },
   };
@@ -21,7 +23,8 @@ export async function checkHost(name, setup) {
   const ext = name === "svelte" ? "svelte" : "ts";
   const bundle = await build({
     stdin: {
-      contents: "import App from \"./site/hosts/" + name + "." + ext + "\";" + setup,
+      contents:
+        'import App from "./site/hosts/' + name + "." + ext + '";' + setup,
       resolveDir: process.cwd(),
     },
     // The consumer loads the real package stylesheet with addStyleTag below.
@@ -57,6 +60,7 @@ export async function checkHost(name, setup) {
     await page.addStyleTag({ path: "dist/library/overprint.css" });
     await page.addScriptTag({ content: bundle.outputFiles[0].text });
     const nodes = page.locator(".op-node");
+    await nodes.first().waitFor();
     const first = await nodes.first().elementHandle();
     await nodes.nth(1).click();
     await page
@@ -64,13 +68,36 @@ export async function checkHost(name, setup) {
       .filter({ hasText: "Write" })
       .waitFor();
     await page.getByText("60 tokens remaining").waitFor();
-    assert.ok(await first.evaluate((el) => el.isConnected));
     assert.equal(await page.locator(".op-score").innerText(), "100%");
+
+    // Exercise ToolCall error recovery, cancellation, approval and log updates.
+    await page.locator('.op-tool[data-state="error"]').waitFor();
+    await page.getByRole("button", { name: "Retry" }).click();
+    await page.locator('.op-tool[data-state="done"]').waitFor();
+    await page.getByText("55 tokens remaining").waitFor();
+
+    await page.getByRole("button", { name: "Hold run" }).click();
+    await page.getByRole("button", { name: "Send" }).click();
+    await page.getByRole("button", { name: "Stop" }).click();
+    assert.match(
+      await page.getByRole("log").innerText(),
+      /Stopped press check/,
+    );
+
+    await page.getByRole("button", { name: "Lock press" }).click();
+    await page.getByRole("button", { name: "Send" }).click();
+    await page.getByRole("button", { name: "Approve once" }).click();
+    assert.match(await page.getByRole("log").innerText(), /Locked edition 04/);
+    assert.ok(await first.evaluate((el) => el.isConnected));
+
     await page.getByRole("button", { name: "Restart" }).click();
     await page
       .locator(".op-node[aria-pressed=true]")
       .filter({ hasText: "Read" })
       .waitFor();
+    await page.getByText("80 tokens remaining").waitFor();
+    assert.equal(await page.locator(".op-approval").count(), 0);
+
     await page.evaluate(() => window.cleanup());
     assert.equal(await nodes.count(), 0);
     assert.deepEqual(errors, []);
