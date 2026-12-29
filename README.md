@@ -43,6 +43,7 @@ The first six examples link to desktop and phone screenshots. BLACKBOX links to 
 | [Run explorer](docs/previews/lab.png) | Replay a captioning run, inspect a step and compare two evaluations. | [Pop](docs/previews/mobile-lab.png) |
 | [Paper Studies](docs/previews/showcase.png) | Save a print and filter the collection. | [Pop](docs/previews/mobile-showcase.png) |
 | [Side B](docs/previews/records.png) | Play a four-second synthesised track preview. | [Mono](docs/previews/mobile-records.png) |
+| [Context Surgeon](docs/previews/context.png) | Choose **Compact & test** to [recover a correction](docs/previews/context-recovery.png). Try [**Focus on task**](docs/previews/context-focus.png) to keep the failed test name. At 5/5, open [**Test answer quality**](docs/previews/context-answer.png) and choose **Test short repair**. See why a 1/2 score hides a lost answer. Make room and choose **Recover & retest**. Then [**Validate fresh question**](docs/previews/context-validation.png) and compare the cost of **Full**. | [Pop](docs/previews/mobile-context.png) |
 | [Open Studio](docs/previews/workshops.png) | Filter workshops and add a session to your day. | [Night](docs/previews/mobile-workshops.png) |
 | [BLACKBOX](site/blackbox.tsx) | Choose **Replay last 18 s** on CNC-07. Use **Pin reading** and drag the chart to compare samples. Choose **Investigate** to test a warning rule. | Tap an event to jump to it. Try CNC-12 to retry a failed check. |
 
