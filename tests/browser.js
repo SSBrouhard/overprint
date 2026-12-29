@@ -132,6 +132,7 @@ try {
         "proof",
         "blackbox",
         "context",
+        "papers",
       ].entries()) {
         await page.goto(url + "#" + slug);
         await ready();

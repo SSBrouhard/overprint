@@ -56,6 +56,7 @@ const ContextSurgeon = loadDemo(
   async () => ({ default: (await import("./context-surgeon")).ContextSurgeon }),
   "context-demo.css",
 );
+const Papers = loadDemo(() => import("./papers"), "papers-demo.css");
 const names = ["Showcase", "Lab", "Admin", "Components", "Tokens", "Guide"];
 function Themes() {
   return (
@@ -370,6 +371,19 @@ function App() {
             </Match>
             <Match when={page() === "proof"}>
               <ProofRoom />
+            </Match>
+            <Match when={page() === "papers"}>
+              <ErrorBoundary
+                fallback={
+                  <p role="alert">
+                    Couldn’t load Papers. Check your connection and reload.
+                  </p>
+                }
+              >
+                <Suspense fallback={<p role="status">Loading Papers…</p>}>
+                  <Papers />
+                </Suspense>
+              </ErrorBoundary>
             </Match>
             <Match when={page() === "components"}>
               <section class="manual kitchen">
