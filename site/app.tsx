@@ -48,6 +48,15 @@ import { ProofRoom } from "./proof-room";
 import { Lab, CaptionStudy } from "./lab";
 import { loadDemo } from "./load-demo";
 const Catalogue = lazy(() => import("./catalogue"));
+const Blackbox = loadDemo(
+  async () => ({ default: (await import("./blackbox")).Blackbox }),
+  "blackbox-demo.css",
+);
+const ContextSurgeon = loadDemo(
+  async () => ({ default: (await import("./context-surgeon")).ContextSurgeon }),
+  "context-demo.css",
+);
+const Papers = loadDemo(() => import("./papers"), "papers-demo.css");
 const Clearcoat = loadDemo(
   async () => ({ default: (await import("./clearcoat/clearcoat")).Clearcoat }),
   "clearcoat-demo.css",
@@ -75,6 +84,8 @@ const demos = [
   { slug: "showcase", name: "Paper Studies" },
   { slug: "records", name: "Side B" },
   { slug: "workshops", name: "Open Studio" },
+  { slug: "blackbox", name: "BLACKBOX" },
+  { slug: "context", name: "Context Surgeon" },
   { slug: "clearcoat", name: "Clearcoat" },
 ];
 const themes = Object.keys(tokens.themes) as Theme[];
@@ -366,6 +377,19 @@ function App() {
             <Match when={page() === "proof"}>
               <ProofRoom />
             </Match>
+            <Match when={page() === "papers"}>
+              <ErrorBoundary
+                fallback={
+                  <p role="alert">
+                    Couldn’t load Papers. Check your connection and reload.
+                  </p>
+                }
+              >
+                <Suspense fallback={<p role="status">Loading Papers…</p>}>
+                  <Papers />
+                </Suspense>
+              </ErrorBoundary>
+            </Match>
             <Match when={page() === "components"}>
               <section class="manual kitchen">
                 <div class="bar page-title">
@@ -480,6 +504,28 @@ function App() {
               >
                 <Suspense fallback={<p role="status">Loading Clearcoat…</p>}>
                   <Clearcoat />
+                </Suspense>
+              </ErrorBoundary>
+            </Match>
+            <Match when={page() === "blackbox"}>
+              <ErrorBoundary
+                fallback={
+                  <p role="alert">Couldn’t load BLACKBOX. Reload to retry.</p>
+                }
+              >
+                <Suspense fallback={<p role="status">Loading BLACKBOX…</p>}>
+                  <Blackbox />
+                </Suspense>
+              </ErrorBoundary>
+            </Match>
+            <Match when={page() === "context"}>
+              <ErrorBoundary
+                fallback={
+                  <p role="alert">Couldn’t load Context Surgeon. Reload to retry.</p>
+                }
+              >
+                <Suspense fallback={<p role="status">Loading Context Surgeon…</p>}>
+                  <ContextSurgeon />
                 </Suspense>
               </ErrorBoundary>
             </Match>

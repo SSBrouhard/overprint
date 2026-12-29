@@ -88,6 +88,9 @@ test("offline preview is opt-in, reopens without a network and clears only its o
   await club.getByRole("button", { name: "Credits", exact: true }).click();
   await club.getByRole("button", { name: "Matrix" }).click();
   await club.getByRole("table", { name: /Shared credits/ }).waitFor();
+  await page.goto(url + "#papers");
+  await page.locator(".papers-page").waitFor();
+  assert.ok(paths.includes("/papers-demo.css"));
   await page.goto(url + "#clearcoat");
   await page.locator(".cc-stage canvas").waitFor();
   await page.goto(url + "native.html");
