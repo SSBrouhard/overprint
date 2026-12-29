@@ -119,8 +119,8 @@ function Bay(p: { job: Job; restart: () => void; next: () => void }) {
   let frame = 0,
     last = 0,
     ticks = 0;
-  let pressing = false,
-    visited = false,
+  let drag: { id: number; kind: Pad | "compare" } | undefined;
+  let visited = false,
     changed = false,
     heat = 0,
     angle = 0;
@@ -146,7 +146,7 @@ function Bay(p: { job: Job; restart: () => void; next: () => void }) {
   function target(): View {
     if (!narrow()) return { x: 0, y: 0, w: WIDTH, h: HEIGHT };
     // Never slide the car out from under a finger mid-stroke.
-    if (pressing) return view();
+    if (drag && drag.kind !== "compare") return view();
     const w = split() === undefined ? 440 : WIDTH,
       h = (w * canvas.clientHeight) / (canvas.clientWidth || 1);
     if (split() !== undefined) return { x: 0, y: (HEIGHT - h) / 2, w, h };
@@ -184,8 +184,7 @@ function Bay(p: { job: Job; restart: () => void; next: () => void }) {
     }
   }
 
-  function rub(dt: number) {
-    const kind = tool() as Pad;
+  function rub(kind: Pad, dt: number) {
     const dx = aim.x - pad.x,
       dy = aim.y - pad.y;
     const distance = Math.hypot(dx, dy);
@@ -233,8 +232,10 @@ function Bay(p: { job: Job; restart: () => void; next: () => void }) {
     ticks++;
     const calm = still();
     const kind = tool();
+    const stroke = drag?.kind;
+    const pressing = stroke !== undefined && stroke !== "compare";
     if (run) advance(dt);
-    else if (pressing && kind !== "light") rub(dt);
+    else if (pressing) rub(stroke, dt);
     else if (kind !== "light") {
       pad.x = aim.x;
       pad.y = aim.y;
@@ -304,7 +305,7 @@ function Bay(p: { job: Job; restart: () => void; next: () => void }) {
 
   function start(whole: boolean) {
     const kind = tool();
-    if (kind === "light" || run) return;
+    if (kind === "light" || run || drag) return;
     hum.resume();
     const cells = whole ? panels.flatMap((_, i) => route(i)) : route(panel());
     setSplit(undefined);
@@ -332,7 +333,7 @@ function Bay(p: { job: Job; restart: () => void; next: () => void }) {
     settle();
   }
   function pick(next: Tool) {
-    if (run) return;
+    if (run || drag) return;
     setTool(next);
     sweep = 0;
     setSplit(undefined);
@@ -342,6 +343,7 @@ function Bay(p: { job: Job; restart: () => void; next: () => void }) {
     wake();
   }
   function compare(on: boolean) {
+    if (drag) return;
     setSplit(on ? WIDTH / 2 : undefined);
     wake();
   }
@@ -355,20 +357,27 @@ function Bay(p: { job: Job; restart: () => void; next: () => void }) {
     };
   }
   function move(e: PointerEvent) {
+    if (drag && drag.id !== e.pointerId) return;
     const at = locate(e);
     visited = true;
     sweep = 0;
-    if (split() !== undefined && (e.buttons || e.type === "pointerdown"))
+    if (drag?.kind === "compare" && split() !== undefined)
       setSplit(Math.max(0, Math.min(WIDTH, at.x)));
     if (!run) Object.assign(aim, at);
     wake();
   }
   function down(e: PointerEvent) {
-    if (e.button || run) return;
+    if (e.button || run || drag) return;
+    if (split() !== undefined) {
+      canvas.setPointerCapture(e.pointerId);
+      drag = { id: e.pointerId, kind: "compare" };
+      move(e);
+      return;
+    }
     move(e);
-    if (split() !== undefined) return canvas.setPointerCapture(e.pointerId);
     const under = panelAt(aim.x, aim.y);
-    if (tool() === "light") {
+    const kind = tool();
+    if (kind === "light") {
       if (under >= 0) choose(under);
       return;
     }
@@ -376,15 +385,21 @@ function Bay(p: { job: Job; restart: () => void; next: () => void }) {
     pad.x = aim.x;
     pad.y = aim.y;
     hum.resume();
-    pressing = true;
+    drag = { id: e.pointerId, kind };
     setRubbing(true);
     if (under >= 0) choose(under);
   }
-  function up() {
-    if (!pressing) return;
-    // A quick flick can end before the next frame, so finish the stroke here.
-    rub(Math.min(0.05, Math.max(0.016, (performance.now() - last) / 1000)));
-    pressing = false;
+  function end(e: PointerEvent, complete: boolean) {
+    if (drag?.id !== e.pointerId) return;
+    const { kind } = drag;
+    if (complete && kind !== "compare") {
+      // A quick flick can end before the frame scheduled by pointerdown.
+      move(e);
+      const dt = Math.min(0.05, Math.max(0.016, (performance.now() - last) / 1000));
+      rub(kind, dt);
+    }
+    drag = undefined;
+    if (kind === "compare") return;
     setRubbing(false);
     settle();
     judge();
@@ -517,9 +532,9 @@ function Bay(p: { job: Job; restart: () => void; next: () => void }) {
             aria-hidden="true"
             onPointerMove={move}
             onPointerDown={down}
-            onPointerUp={up}
-            onPointerCancel={up}
-            onLostPointerCapture={up}
+            onPointerUp={(e) => end(e, true)}
+            onPointerCancel={(e) => end(e, false)}
+            onLostPointerCapture={(e) => end(e, false)}
           />
           <svg
             aria-hidden="true"
@@ -625,7 +640,7 @@ function Bay(p: { job: Job; restart: () => void; next: () => void }) {
                 <button
                   type="button"
                   aria-pressed={tool() === t.id}
-                  disabled={running()}
+                  disabled={running() || rubbing()}
                   data-pad={t.id}
                   onClick={() => pick(t.id)}
                 >

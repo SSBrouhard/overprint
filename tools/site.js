@@ -1,7 +1,7 @@
 import { solidFiles } from "./solid.js";
 import { createHash, hash as digest } from "node:crypto";
 import { brotliCompressSync } from "node:zlib";
-import { copyFile, readFile, writeFile } from "node:fs/promises";
+import { copyFile, readFile, readdir, writeFile } from "node:fs/promises";
 import { build } from "esbuild";
 import { compileSolid } from "../src/compiler/index.js";
 import rows from "../src/catalog.json" with { type: "json" };
@@ -68,13 +68,10 @@ const { metafile } = await build({
   minify: true,
 });
 const pages = ["index.html", "native.html"];
-const styles = [
-  "site.css",
-  "desk.css",
-  "press.css",
-  "lab.css",
-  "clearcoat.css",
-];
+const styles = ["site.css", "desk.css", "press.css", "lab.css"];
+const demoStyles = (await readdir("site"))
+  .filter((name) => name.endsWith("-demo.css"))
+  .sort();
 await build({
   stdin: {
     contents: styles.map((name) => `@import "./${name}";`).join("\n"),
@@ -85,6 +82,14 @@ await build({
   outfile: "dist/site.css",
   minify: true,
 });
+if (demoStyles.length) {
+  await build({
+    entryPoints: demoStyles.map((name) => "site/" + name),
+    bundle: true,
+    outdir: "dist",
+    minify: true,
+  });
+}
 // Preload only the app's static imports. Lazy entries belong to their routes.
 const preloads = metafile.outputs["dist/app.js"].imports
   .filter((item) => item.kind === "import-statement" && !item.external)
@@ -100,6 +105,7 @@ const assets = [
   "polisher.mp3",
   ...pages,
   "site.css",
+  ...demoStyles,
   ...Object.keys(metafile.outputs).map((path) => basename(path)),
   "sources.js",
   "library/overprint.css",

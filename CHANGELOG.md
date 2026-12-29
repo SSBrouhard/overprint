@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Open Clearcoat in Showcase to polish a synthetic car with pointer or keyboard passes and compare the paint before and after.
 - Open Conversation in Components to try Press console, a synthetic preflight desk linking a four-step graph, timeline, token budget, evaluation matrix, tool retry, cancellation and operator approval.
 - Expose ChatTranscript, ChatComposer, ToolCall and ApprovalPrompt in the React 19, Vue 3.5 and Svelte 5 entries alongside complete agent console examples.
 - Track React and Vue host props per key so selection changes and parent renders keep unchanged graph and trace memos cached.

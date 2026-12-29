@@ -46,10 +46,12 @@ import { createStudio } from "./studio";
 import { Dashboard } from "./dashboard";
 import { ProofRoom } from "./proof-room";
 import { Lab, CaptionStudy } from "./lab";
+import { loadDemo } from "./load-demo";
 const Catalogue = lazy(() => import("./catalogue"));
-const Clearcoat = lazy(async () => ({
-  default: (await import("./clearcoat/clearcoat")).Clearcoat,
-}));
+const Clearcoat = loadDemo(
+  async () => ({ default: (await import("./clearcoat/clearcoat")).Clearcoat }),
+  "clearcoat-demo.css",
+);
 const names = ["Showcase", "Lab", "Admin", "Components", "Tokens", "Guide"];
 function Themes() {
   return (
@@ -69,8 +71,12 @@ function Themes() {
     </div>
   );
 }
-const demos = ["Paper Studies", "Side B", "Open Studio", "Clearcoat"];
-const demoSlugs = ["showcase", "records", "workshops", "clearcoat"];
+const demos = [
+  { slug: "showcase", name: "Paper Studies" },
+  { slug: "records", name: "Side B" },
+  { slug: "workshops", name: "Open Studio" },
+  { slug: "clearcoat", name: "Clearcoat" },
+];
 const themes = Object.keys(tokens.themes) as Theme[];
 // The comparison is URL-only and never overwrites normal preview preferences.
 const layout = () => new URLSearchParams(location.search).get("layout");
@@ -139,12 +145,13 @@ function App() {
   }
   const [page, setPage] = createSignal(location.hash.slice(1) || "showcase");
   const [commands, setCommands] = createSignal(false);
-  const index = () => Math.max(0, demoSlugs.indexOf(page()));
+  const index = () =>
+    Math.max(0, demos.findIndex(({ slug }) => slug === page()));
   const showcase = () =>
     !pages.some((n) => n.slug === page() && n.slug !== "showcase");
   createEffect(() => {
     const title = showcase()
-      ? demos[index()]
+      ? demos[index()].name
       : pages.find((p) => p.slug === page())?.name;
     document.title = title + " · Overprint";
   });
@@ -206,10 +213,10 @@ function App() {
       group: i < libraryStart ? "Workspace" : "Library",
       run: () => go(slug),
     })),
-    ...demos.map((label, i) => ({
-      label,
+    ...demos.map(({ slug, name }) => ({
+      label: name,
       group: "Examples",
-      run: () => go(demoSlugs[i]),
+      run: () => go(slug),
     })),
     ...(["jobs", "admin"].includes(page())
       ? [{ label: "New job", group: "Actions", run: () => studio.edit() }]
@@ -432,7 +439,7 @@ function App() {
             <Themes />
           </div>
         </header>
-        <main id="main" aria-label={demos[index()]} tabIndex={-1} class="bound">
+        <main id="main" aria-label={demos[index()].name} tabIndex={-1} class="bound">
           <div class="example-bar">
             <button class="jump" {...dialogTrigger(() => setCommands(true))}>
               <Icon name="menu" size={16} />{" "}
@@ -442,10 +449,10 @@ function App() {
               <For each={demos}>
                 {(d, i) => (
                   <a
-                    href={"#" + demoSlugs[i()]}
+                    href={"#" + d.slug}
                     aria-current={index() === i() ? "page" : undefined}
                   >
-                    <small>0{i() + 1}</small> {d}
+                    <small>0{i() + 1}</small> {d.name}
                   </a>
                 )}
               </For>
